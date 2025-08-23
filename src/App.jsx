@@ -10,10 +10,11 @@ import RequireOwner from "./components/RequireOwner";
 
 export default function App() {
   return (
-    <div className="min-h-screen flex flex-col bg-red-500 text-white">
-      {/* Header stays persistent across pages */}
+    <div className="min-h-screen flex flex-col bg-gradient-to-r from-purple-700 via-pink-500 to-red-500 text-white">
+      {/* Persistent Header */}
       <Header />
 
+      {/* Main content */}
       <main className="container mx-auto py-6 flex-1">
         <Routes>
           {/* Public routes */}

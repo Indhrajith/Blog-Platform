@@ -30,37 +30,42 @@ export default function Header() {
 
         {/* Desktop Nav */}
         <nav className="hidden md:flex items-center gap-4">
+          {/* Home */}
           <NavLink
             to="/"
             className={({ isActive }) =>
-              `px-3 py-2 rounded-xl transition ${
-                isActive ? "bg-indigo-100 text-indigo-700" : "hover:bg-gray-100"
+              `px-4 py-2 rounded-lg font-medium transition-all duration-300 shadow-md ${
+                isActive
+                  ? "bg-gradient-to-r from-purple-500 to-pink-500 text-white"
+                  : "hover:bg-gradient-to-r hover:from-purple-400 hover:to-pink-400 hover:text-white"
               }`
             }
           >
             Home
           </NavLink>
 
+          {/* New Post (Owner only) */}
           {isOwner && (
             <NavLink
               to="/new"
-              className="px-3 py-2 rounded-xl bg-indigo-600 text-white hover:bg-indigo-700 transition"
+              className="px-4 py-2 rounded-lg font-medium text-white shadow-md bg-gradient-to-r from-yellow-400 to-orange-500 hover:scale-105 transition-all duration-300"
             >
               New Post
             </NavLink>
           )}
 
+          {/* Login / Logout */}
           {!isOwner ? (
             <NavLink
               to="/login"
-              className="px-3 py-2 rounded-xl border border-gray-300 hover:bg-gray-100 transition"
+              className="px-4 py-2 rounded-lg font-medium border border-gray-300 hover:bg-gray-100 transition"
             >
               Owner Login
             </NavLink>
           ) : (
             <button
               onClick={handleLogout}
-              className="px-3 py-2 rounded-xl border border-gray-300 hover:bg-gray-100 transition"
+              className="px-4 py-2 rounded-lg font-medium border border-gray-300 hover:bg-gray-100 transition"
             >
               Logout
             </button>
@@ -83,8 +88,10 @@ export default function Header() {
             to="/"
             onClick={() => setMenuOpen(false)}
             className={({ isActive }) =>
-              `block px-3 py-2 rounded-lg ${
-                isActive ? "bg-indigo-100 text-indigo-700" : "hover:bg-gray-100"
+              `block px-4 py-2 rounded-lg font-medium ${
+                isActive
+                  ? "bg-gradient-to-r from-purple-500 to-pink-500 text-white"
+                  : "hover:bg-gradient-to-r hover:from-purple-400 hover:to-pink-400 hover:text-white"
               }`
             }
           >
@@ -95,7 +102,7 @@ export default function Header() {
             <NavLink
               to="/new"
               onClick={() => setMenuOpen(false)}
-              className="block px-3 py-2 rounded-lg bg-indigo-600 text-white hover:bg-indigo-700"
+              className="block px-4 py-2 rounded-lg font-medium text-white bg-gradient-to-r from-yellow-400 to-orange-500 shadow-md hover:scale-105 transition-all duration-300"
             >
               New Post
             </NavLink>
@@ -105,14 +112,14 @@ export default function Header() {
             <NavLink
               to="/login"
               onClick={() => setMenuOpen(false)}
-              className="block px-3 py-2 rounded-lg border border-gray-300 hover:bg-gray-100"
+              className="block px-4 py-2 rounded-lg font-medium border border-gray-300 hover:bg-gray-100"
             >
               Owner Login
             </NavLink>
           ) : (
             <button
               onClick={handleLogout}
-              className="w-full text-left px-3 py-2 rounded-lg border border-gray-300 hover:bg-gray-100"
+              className="w-full text-left px-4 py-2 rounded-lg font-medium border border-gray-300 hover:bg-gray-100"
             >
               Logout
             </button>
